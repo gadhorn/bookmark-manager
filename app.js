@@ -28,7 +28,11 @@ function escHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function render() {
+function currentQuery() {
+  return document.getElementById('bm-search').value.trim().toLowerCase();
+}
+
+function render(query = '') {
   const bookmarks = load();
   const list = document.getElementById('bm-list');
   list.innerHTML = '';
@@ -38,7 +42,16 @@ function render() {
     return;
   }
 
-  bookmarks.forEach((bm, i) => {
+  const matches = bookmarks
+    .map((bm, i) => ({ bm, i }))
+    .filter(({ bm }) => !query || bm.title.toLowerCase().includes(query));
+
+  if (matches.length === 0) {
+    list.innerHTML = '<li class="bm-empty">No bookmarks match your search.</li>';
+    return;
+  }
+
+  matches.forEach(({ bm, i }) => {
     const li = document.createElement('li');
     li.className = 'bm-item';
 
@@ -86,7 +99,7 @@ document.getElementById('bm-form').addEventListener('submit', e => {
   const bookmarks = load();
   bookmarks.unshift({ title, url, added: Date.now() });
   save(bookmarks);
-  render();
+  render(currentQuery());
 
   titleInput.value = '';
   urlInput.value = '';
@@ -100,7 +113,11 @@ document.getElementById('bm-list').addEventListener('click', e => {
   const bookmarks = load();
   bookmarks.splice(i, 1);
   save(bookmarks);
-  render();
+  render(currentQuery());
+});
+
+document.getElementById('bm-search').addEventListener('input', e => {
+  render(e.target.value.trim().toLowerCase());
 });
 
 render();
