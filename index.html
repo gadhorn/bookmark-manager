@@ -18,13 +18,14 @@
     <form class="bm-form" id="bm-form" novalidate>
       <input type="text" id="bm-title" placeholder="Title" autocomplete="off" />
       <input type="url" id="bm-url" placeholder="https://example.com" autocomplete="off" />
+      <input type="text" id="bm-category" placeholder="Category (optional)" autocomplete="off" />
       <button type="submit">Add</button>
     </form>
     <p class="bm-error" id="bm-error" hidden></p>
 
     <input type="search" id="bm-search" class="bm-search" placeholder="Search bookmarks…" autocomplete="off" />
 
-    <ul class="bm-list" id="bm-list"></ul>
+    <div class="bm-list" id="bm-list"></div>
   </main>
 
   <script src="app.js"></script>
